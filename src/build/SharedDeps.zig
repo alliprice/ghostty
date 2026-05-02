@@ -426,6 +426,9 @@ pub fn add(
     if (step.rootModuleTarget().abi != .msvc) {
         step.linkLibCpp();
     }
+    if (step.rootModuleTarget().os.tag == .ios) {
+        step.addCSourceFile(.{ .file = b.path("src/os/ios_libcpp_compat.cpp") });
+    }
 
     // We always require the system SDK so that our system headers are available.
     // This makes things like `os/log.h` available for cross-compiling.

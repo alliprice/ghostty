@@ -633,9 +633,9 @@ pub fn osVersionMin(tag: std.Target.Os.Tag) ?std.Target.Query.OsVersion {
             .patch = 0,
         } },
 
-        // iOS 17 picked arbitrarily
+        // Match the minimum iOS version supported by the app target.
         .ios => .{ .semver = .{
-            .major = 17,
+            .major = 16,
             .minor = 0,
             .patch = 0,
         } },

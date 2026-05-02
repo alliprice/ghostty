@@ -27,7 +27,7 @@ struct iOS_CustomIOTerminal: View {
 
     var body: some View {
         ZStack {
-            Color(ghostty_app.config.backgroundColor).ignoresSafeArea()
+            ghostty_app.config.backgroundColor.ignoresSafeArea()
 
             if let app = ghostty_app.app {
                 CustomIOSurface(app: app)
